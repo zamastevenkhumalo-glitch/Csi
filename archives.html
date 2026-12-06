@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Archives | Mining CSI</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Custom Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: '#0A2A5E',
+                        lime: '#7CB342',
+                        menuBlue: '#1A6ED1',
+                    },
+                    fontFamily: {
+                        logo: ['"Archivo Black"', 'sans-serif'],
+                        body: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f4f6f8; }
+        
+        /* App container */
+        .app-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            min-height: 100vh;
+            box-shadow: 0 0 20px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .thick-divider {
+            height: 6px;
+            background-color: #7CB342;
+            width: 100%;
+            border: none;
+        }
+
+        /* Archive Button Styling */
+        .archive-btn {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            padding: 1rem 1.25rem;
+            background-color: #f8f9fa;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            color: #333;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            text-decoration: none;
+        }
+
+        .archive-btn:hover {
+            background-color: #eef2f5;
+            border-color: #1A6ED1;
+            color: #1A6ED1;
+            transform: translateX(5px);
+        }
+
+        /* The PDF icon indicator */
+        .archive-btn::after {
+            content: "PDF \2193"; /* Down arrow */
+            font-size: 0.75rem;
+            background-color: #e5e7eb;
+            padding: 4px 8px;
+            border-radius: 4px;
+            color: #666;
+            transition: all 0.2s ease;
+        }
+
+        .archive-btn:hover::after {
+            background-color: #1A6ED1;
+            color: white;
+        }
+    </style>
+</head>
+<body class="text-gray-800 antialiased">
+
+    <div class="app-container">
+        
+        <!-- Sticky Top Action Bar (Home, Read Mag, Contact) -->
+        <header class="sticky top-0 z-50 bg-white shadow-sm border-b-4 border-navy">
+            <div class="flex items-center justify-between p-3 px-4">
+                <!-- Home / Logo -->
+                <a href="menu.html" class="font-logo text-xl tracking-tighter flex items-center gap-1">
+                    <svg class="w-5 h-5 text-navy" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+                    <span class="text-navy">HOME</span>
+                </a>
+                
+                <!-- Action Buttons -->
+                <div class="flex gap-2">
+                    <a href="mag.html" class="bg-lime hover:bg-green-600 text-white text-sm font-bold py-2 px-4 rounded-lg transition-colors shadow-sm">
+                        Read Mag
+                    </a>
+                    <a href="contact.html" class="bg-menuBlue hover:bg-blue-700 text-white text-sm font-bold py-2 px-4 rounded-lg transition-colors shadow-sm">
+                        Contact Us
+                    </a>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Title Area -->
+        <div class="bg-navy text-center py-8 px-4">
+            <h1 class="text-3xl font-logo text-white mb-2">ARCHIVES</h1>
+            <p class="text-gray-300 text-sm">Browse past editions of Mining CSI Magazine</p>
+        </div>
+
+        <!-- Green Divider -->
+        <hr class="thick-divider">
+
+        <!-- Archive Content -->
+        <div class="p-6 flex-grow">
+            
+            <!-- Current Edition Highlight -->
+            <div class="mb-10 bg-blue-50 border border-blue-200 rounded-xl p-6 shadow-sm relative overflow-hidden">
+                <div class="absolute top-0 right-0 bg-lime text-white text-xs font-bold px-3 py-1 rounded-bl-lg">LATEST</div>
+                <span class="text-menuBlue font-bold text-sm uppercase tracking-wider mb-2 block">Current Edition: 46 2026</span>
+                <h2 class="text-2xl font-bold text-navy mb-4 leading-tight">
+                    MINING INDABA 2027 – Sets A New Benchmark For Community Participation And Partnership
+                </h2>
+                
+                <!-- Headlines Preview List -->
+                <ul class="space-y-3 mb-6 text-sm text-gray-700">
+                    <li class="flex items-start gap-2">
+                        <span class="text-lime mt-1">&#9679;</span>
+                        <span><strong>ANGLOAMERICAN</strong> – Girls' Tech Camp Sparks A Passion For Problem-Solving</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <span class="text-lime mt-1">&#9679;</span>
+                        <span><strong>MINISTER GWEDE MANTASHE</strong> – DMPR Minister Says Coal Remains One of The Pillars of Our Economy</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <span class="text-lime mt-1">&#9679;</span>
+                        <span><strong>PAN AFRICAN RESOURCES</strong> – Turning Safety Leadership Into Everyday Practice</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <span class="text-lime mt-1">&#9679;</span>
+                        <span><strong>MINCOSA CEO MZILA MTHENJANE</strong> – South Africa's Industrial Future Needs More Mining, Not More Restrictions</span>
+                    </li>
+                </ul>
+
+                <a href="#" class="inline-block w-full text-center bg-menuBlue hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-lg transition-colors shadow-md">
+                    Read Edition 46 (PDF)
+                </a>
+            </div>
+
+            <!-- Past Editions List -->
+            <div class="flex items-center gap-4 mb-6">
+                <h2 class="text-xl font-logo text-navy tracking-tight">PAST EDITIONS</h2>
+                <div class="h-1 flex-grow bg-lime"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <!-- 2026 -->
+                <a href="#" class="archive-btn">Edition 45 2026</a>
+                
+                <!-- 2025 -->
+                <a href="#" class="archive-btn">Edition 44 2026</a>
+                <a href="#" class="archive-btn">Edition 43 2025</a>
+                <a href="#" class="archive-btn">Edition 42 2025</a>
+                <a href="#" class="archive-btn">Edition 41 2025</a>
+
+                <!-- 2024 -->
+                <a href="#" class="archive-btn">Edition 40 2024</a>
+                <a href="#" class="archive-btn">Edition 39 2024</a>
+                <a href="#" class="archive-btn">Edition 38 2024</a>
+
+                <!-- 2023 -->
+                <a href="#" class="archive-btn">Edition 37 2023</a>
+                <a href="#" class="archive-btn">Edition 36 2023</a>
+                <a href="#" class="archive-btn">Edition 35 2023</a>
+                <a href="#" class="archive-btn">Edition 34 2023</a>
+
+                <!-- 2022 -->
+                <a href="#" class="archive-btn">Edition 33 2022</a>
+                <a href="#" class="archive-btn">Edition 32 2022</a>
+                <a href="#" class="archive-btn">Edition 31 2022</a>
+                <a href="#" class="archive-btn">Edition 30 2022</a>
+
+                <!-- 2021 -->
+                <a href="#" class="archive-btn">Edition 29 2021</a>
+                <a href="#" class="archive-btn">Edition 28 2021</a>
+
+                <!-- 2020 -->
+                <a href="#" class="archive-btn">Edition 27 2020</a>
+                <a href="#" class="archive-btn">Edition 26 2020</a>
+                <a href="#" class="archive-btn">Edition 25 2020</a>
+
+                <!-- 2019 -->
+                <a href="#" class="archive-btn">Edition 24 2019</a>
+                <a href="#" class="archive-btn">Edition 23 2019</a>
+                <a href="#" class="archive-btn">Edition 22 2019</a>
+
+                <!-- 2018 -->
+                <a href="#" class="archive-btn">Edition 21 2018</a>
+                <a href="#" class="archive-btn">Edition 20 2018</a>
+                <a href="#" class="archive-btn">Edition 19 2018</a>
+                <a href="#" class="archive-btn">Edition 18 2018</a>
+
+                <!-- 2017 -->
+                <a href="#" class="archive-btn">Edition 17 2017</a>
+                <a href="#" class="archive-btn">Edition 16 2017</a>
+                <a href="#" class="archive-btn">Edition 15 2017</a>
+
+                <!-- 2016 -->
+                <a href="#" class="archive-btn">Edition 14 2016</a>
+                <a href="#" class="archive-btn">Edition 13 2016</a>
+
+                <!-- 2015 -->
+                <a href="#" class="archive-btn">Edition 12 2015</a>
+                <a href="#" class="archive-btn">Edition 11 2015</a>
+
+                <!-- 2014 -->
+                <a href="#" class="archive-btn">Edition 10 2014</a>
+                <a href="#" class="archive-btn">Edition 9 2014</a>
+                <a href="#" class="archive-btn">Edition 8 2014</a>
+                <a href="#" class="archive-btn">Edition 7 2014</a>
+
+                <!-- 2013 -->
+                <a href="#" class="archive-btn">Edition 6 2013</a>
+                <a href="#" class="archive-btn">Edition 5 2013</a>
+
+                <!-- 2012 -->
+                <a href="#" class="archive-btn">Edition 4 2012</a>
+                <a href="#" class="archive-btn">Edition 3 2012</a>
+
+                <!-- 2008 -->
+                <a href="#" class="archive-btn">Edition 2 2008</a>
+                <a href="#" class="archive-btn">Edition 1 2008</a>
+            </div>
+
+            <!-- Extra Links Section -->
+            <div class="mt-10 pt-8 border-t border-gray-200">
+                <h3 class="text-sm font-bold text-gray-400 uppercase tracking-wider mb-4 text-center">Additional Resources</h3>
+                <div class="flex flex-wrap justify-center gap-4">
+                    <a href="#" class="bg-white border border-gray-300 hover:border-navy text-gray-700 hover:text-navy font-semibold py-2 px-6 rounded-full transition-colors text-sm shadow-sm">
+                        MCSI Golf Invitation
+                    </a>
+                    <a href="#" class="bg-white border border-gray-300 hover:border-navy text-gray-700 hover:text-navy font-semibold py-2 px-6 rounded-full transition-colors text-sm shadow-sm">
+                        SAGIS LOGISTICS
+                    </a>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Footer -->
+        <footer class="bg-navy text-white text-center py-6 mt-auto">
+            <p class="text-sm text-gray-300 mb-2">www.miningcsi.co.za | info@miningcsi.co.za</p>
+            <p class="text-xs text-gray-400">&copy; 2013-2026. All Rights Reserved.</p>
+        </footer>
+
+    </div>
+
+</body>
+</html>
