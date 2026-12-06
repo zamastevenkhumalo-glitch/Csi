@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Press Statements | Mining CSI</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Custom Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: '#0A2A5E',
+                        lime: '#7CB342',
+                        menuBlue: '#1A6ED1',
+                    },
+                    fontFamily: {
+                        logo: ['"Archivo Black"', 'sans-serif'],
+                        body: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f4f6f8; }
+        
+        /* App container */
+        .app-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            min-height: 100vh;
+            box-shadow: 0 0 20px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .thick-divider {
+            height: 6px;
+            background-color: #7CB342;
+            width: 100%;
+            border: none;
+        }
+
+        /* Press Card Styling */
+        .press-card {
+            display: flex;
+            flex-direction: column;
+            background-color: #fff;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+        }
+
+        .press-card:hover {
+            border-color: #1A6ED1;
+            box-shadow: 0 8px 15px rgba(26, 110, 209, 0.1);
+            transform: translateY(-3px);
+        }
+
+        .press-logo-container {
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #f8f9fa;
+            border-bottom: 1px solid #e5e7eb;
+            padding: 10px;
+        }
+
+        .press-logo {
+            max-height: 100%;
+            max-width: 100%;
+            object-fit: contain;
+        }
+
+        /* Mockup Logo Styling (Using CSS since we don't have images) */
+        .mockup-logo-box {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+<body class="text-gray-800 antialiased">
+
+    <div class="app-container">
+        
+        <!-- Sticky Top Action Bar (Home, Read Mag, Contact) -->
+        <header class="sticky top-0 z-50 bg-white shadow-sm border-b-4 border-navy">
+            <div class="flex items-center justify-between p-3 px-4">
+                <!-- Home / Logo -->
+                <a href="index.html" class="font-logo text-xl tracking-tighter flex items-center gap-1 hover:text-menuBlue transition-colors">
+                    <svg class="w-5 h-5 text-navy" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+                    <span class="text-navy">HOME</span>
+                </a>
+                
+                <!-- Action Buttons -->
+                <div class="flex gap-2">
+                    <a href="mag.html" class="bg-lime hover:bg-green-600 text-white text-sm font-bold py-2 px-4 rounded-lg transition-colors shadow-sm">
+                        Read Magazine
+                    </a>
+                    <a href="contact.html" class="bg-menuBlue hover:bg-blue-700 text-white text-sm font-bold py-2 px-4 rounded-lg transition-colors shadow-sm">
+                        Contact Us
+                    </a>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Title Area -->
+        <div class="bg-navy text-center py-10 px-4">
+            <h1 class="text-3xl font-logo text-white mb-2">PRESS STATEMENTS</h1>
+            <p class="text-gray-300 text-sm">Official industry announcements and updates</p>
+        </div>
+
+        <!-- Green Divider -->
+        <hr class="thick-divider">
+
+        <!-- Press Statements Grid -->
+        <div class="p-6 flex-grow bg-gray-50">
+            
+            <div class="flex items-center gap-4 mb-6">
+                <h2 class="text-xl font-logo text-navy tracking-tight">LATEST RELEASES</h2>
+                <div class="h-1 flex-grow bg-lime"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                
+                <!-- Press Statement 1 -->
+                <article class="press-card">
+                    <div class="press-logo-container">
+                        <!-- Replace div with: <img src="partner1.png" class="press-logo" alt="Company Logo"> -->
+                        <div class="mockup-logo-box" style="background-color: #0033a0;">Anglo American</div>
+                    </div>
+                    <div class="p-5 flex-grow flex flex-col">
+                        <span class="text-xs font-bold text-menuBlue mb-2 uppercase tracking-wider">Community Development</span>
+                        <h3 class="text-lg font-bold text-navy mb-2 leading-snug">Anglo American Launches R50m Education Fund</h3>
+                        <p class="text-sm text-gray-600 mb-4 flex-grow">The fund aims to support 500 students across Limpopo and Mpumalanga with full bursaries for STEM degrees.</p>
+                        <a href="#" class="inline-block text-center bg-white border border-gray-300 text-navy font-semibold py-2 px-4 rounded hover:bg-gray-50 transition-colors text-sm">Read Full Statement</a>
+                    </div>
+                </article>
+
+                <!-- Press Statement 2 -->
+                <article class="press-card">
+                    <div class="press-logo-container">
+                        <div class="mockup-logo-box" style="background-color: #8cc63f; color: #000;">Sibanye-Stillwater</div>
+                    </div>
+                    <div class="p-5 flex-grow flex flex-col">
+                        <span class="text-xs font-bold text-menuBlue mb-2 uppercase tracking-wider">Safety & Health</span>
+                        <h3 class="text-lg font-bold text-navy mb-2 leading-snug">Sibanye-Stillwater Reports Zero Harm Milestone</h3>
+                        <p class="text-sm text-gray-600 mb-4 flex-grow">The company celebrates 2 million shifts without a lost-time injury at its Rustenburg operations.</p>
+                        <a href="#" class="inline-block text-center bg-white border border-gray-300 text-navy font-semibold py-2 px-4 rounded hover:bg-gray-50 transition-colors text-sm">Read Full Statement</a>
+                    </div>
+                </article>
+
+                <!-- Press Statement 3 -->
+                <article class="press-card">
+                    <div class="press-logo-container">
+                        <div class="mockup-logo-box" style="background-color: #e31837;">Harmony Gold</div>
+                    </div>
+                    <div class="p-5 flex-grow flex flex-col">
+                        <span class="text-xs font-bold text-menuBlue mb-2 uppercase tracking-wider">Infrastructure</span>
+                        <h3 class="text-lg font-bold text-navy mb-2 leading-snug">Harmony Gold Completes Water Treatment Plant</h3>
+                        <p class="text-sm text-gray-600 mb-4 flex-grow">A new R120m facility in the Free State will provide clean water to over 15,000 local households.</p>
+                        <a href="#" class="inline-block text-center bg-white border border-gray-300 text-navy font-semibold py-2 px-4 rounded hover:bg-gray-50 transition-colors text-sm">Read Full Statement</a>
+                    </div>
+                </article>
+
+                <!-- Press Statement 4 -->
+                <article class="press-card">
+                    <div class="press-logo-container">
+                        <div class="mockup-logo-box" style="background-color: #fdb913; color: #000;">Exxaro Resources</div>
+                    </div>
+                    <div class="p-5 flex-grow flex flex-col">
+                        <span class="text-xs font-bold text-menuBlue mb-2 uppercase tracking-wider">Economic Development</span>
+                        <h3 class="text-lg font-bold text-navy mb-2 leading-snug">Exxaro Invests in Local SMMEs</h3>
+                        <p class="text-sm text-gray-600 mb-4 flex-grow">The mining giant has committed R30 million to support 100 local small businesses in Mpumalanga.</p>
+                        <a href="#" class="inline-block text-center bg-white border border-gray-300 text-navy font-semibold py-2 px-4 rounded hover:bg-gray-50 transition-colors text-sm">Read Full Statement</a>
+                    </div>
+                </article>
+
+                <!-- Press Statement 5 -->
+                <article class="press-card">
+                    <div class="press-logo-container">
+                        <div class="mockup-logo-box" style="background-color: #005a9c;">Kumba Iron Ore</div>
+                    </div>
+                    <div class="p-5 flex-grow flex flex-col">
+                        <span class="text-xs font-bold text-menuBlue mb-2 uppercase tracking-wider">Environment</span>
+                        <h3 class="text-lg font-bold text-navy mb-2 leading-snug">Kumba Launches Solar Energy Project</h3>
+                        <p class="text-sm text-gray-600 mb-4 flex-grow">A new 50MW solar farm in the Northern Cape will reduce the mine's carbon footprint by 30%.</p>
+                        <a href="#" class="inline-block text-center bg-white border border-gray-300 text-navy font-semibold py-2 px-4 rounded hover:bg-gray-50 transition-colors text-sm">Read Full Statement</a>
+                    </div>
+                </article>
+
+                <!-- Press Statement 6 -->
+                <article class="press-card">
+                    <div class="press-logo-container">
+                        <div class="mockup-logo-box" style="background-color: #6a1b9a;">Impala Platinum</div>
+                    </div>
+                    <div class="p-5 flex-grow flex flex-col">
+                        <span class="text-xs font-bold text-menuBlue mb-2 uppercase tracking-wider">Community</span>
+                        <h3 class="text-lg font-bold text-navy mb-2 leading-snug">Impala Platinum Opens New Clinic</h3>
+                        <p class="text-sm text-gray-600 mb-4 flex-grow">The state-of-the-art facility in Rustenburg is part of the company's Social and Labour Plan.</p>
+                        <a href="#" class="inline-block text-center bg-white border border-gray-300 text-navy font-semibold py-2 px-4 rounded hover:bg-gray-50 transition-colors text-sm">Read Full Statement</a>
+                    </div>
+                </article>
+
+                <!-- Press Statement 7 -->
+                <article class="press-card">
+                    <div class="press-logo-container">
+                        <div class="mockup-logo-box" style="background-color: #d32f2f;">Glencore</div>
+                    </div>
+                    <div class="p-5 flex-grow flex flex-col">
+                        <span class="text-xs font-bold text-menuBlue mb-2 uppercase tracking-wider">Partnership</span>
+                        <h3 class="text-lg font-bold text-navy mb-2 leading-snug">Glencore Partners with Local Municipality</h3>
+                        <p class="text-sm text-gray-600 mb-4 flex-grow">A joint initiative to upgrade road infrastructure in the eMalahleni area is underway.</p>
+                        <a href="#" class="inline-block text-center bg-white border border-gray-300 text-navy font-semibold py-2 px-4 rounded hover:bg-gray-50 transition-colors text-sm">Read Full Statement</a>
+                    </div>
+                </article>
+
+                <!-- Press Statement 8 -->
+                <article class="press-card">
+                    <div class="press-logo-container">
+                        <div class="mockup-logo-box" style="background-color: #00897b;">Northam Platinum</div>
+                    </div>
+                    <div class="p-5 flex-grow flex flex-col">
+                        <span class="text-xs font-bold text-menuBlue mb-2 uppercase tracking-wider">Employment</span>
+                        <h3 class="text-lg font-bold text-navy mb-2 leading-snug">Northam Creates 1,000 New Jobs</h3>
+                        <p class="text-sm text-gray-600 mb-4 flex-grow">The expansion of the Booysendal mine has led to significant local employment opportunities.</p>
+                        <a href="#" class="inline-block text-center bg-white border border-gray-300 text-navy font-semibold py-2 px-4 rounded hover:bg-gray-50 transition-colors text-sm">Read Full Statement</a>
+                    </div>
+                </article>
+
+                <!-- Press Statement 9 -->
+                <article class="press-card">
+                    <div class="press-logo-container">
+                        <div class="mockup-logo-box" style="background-color: #f57c00;">African Rainbow Minerals</div>
+                    </div>
+                    <div class="p-5 flex-grow flex flex-col">
+                        <span class="text-xs font-bold text-menuBlue mb-2 uppercase tracking-wider">Education</span>
+                        <h3 class="text-lg font-bold text-navy mb-2 leading-snug">ARM Opens New Technical High School</h3>
+                        <p class="text-sm text-gray-600 mb-4 flex-grow">The R80m school in Limpopo is equipped with modern science and computer labs.</p>
+                        <a href="#" class="inline-block text-center bg-white border border-gray-300 text-navy font-semibold py-2 px-4 rounded hover:bg-gray-50 transition-colors text-sm">Read Full Statement</a>
+                    </div>
+                </article>
+
+                <!-- Press Statement 10 -->
+                <article class="press-card">
+                    <div class="press-logo-container">
+                        <div class="mockup-logo-box" style="background-color: #455a64;">Seriti Resources</div>
+                    </div>
+                    <div class="p-5 flex-grow flex flex-col">
+                        <span class="text-xs font-bold text-menuBlue mb-2 uppercase tracking-wider">Sustainability</span>
+                        <h3 class="text-lg font-bold text-navy mb-2 leading-snug">Seriti Announces Green Energy Transition Plan</h3>
+                        <p class="text-sm text-gray-600 mb-4 flex-grow">The coal producer outlines a 10-year strategy to diversify into renewable energy.</p>
+                        <a href="#" class="inline-block text-center bg-white border border-gray-300 text-navy font-semibold py-2 px-4 rounded hover:bg-gray-50 transition-colors text-sm">Read Full Statement</a>
+                    </div>
+                </article>
+
+                <!-- Press Statement 11 -->
+                <article class="press-card">
+                    <div class="press-logo-container">
+                        <div class="mockup-logo-box" style="background-color: #c2185b;">DRD Gold</div>
+                    </div>
+                    <div class="p-5 flex-grow flex flex-col">
+                        <span class="text-xs font-bold text-menuBlue mb-2 uppercase tracking-wider">Mining Operations</span>
+                        <h3 class="text-lg font-bold text-navy mb-2 leading-snug">DRD Gold Expands Tailings Retreatment</h3>
+                        <p class="text-sm text-gray-600 mb-4 flex-grow">A new processing plant will increase gold recovery and extend the life of the operation.</p>
+                        <a href="#" class="inline-block text-center bg-white border border-gray-300 text-navy font-semibold py-2 px-4 rounded hover:bg-gray-50 transition-colors text-sm">Read Full Statement</a>
+                    </div>
+                </article>
+
+                <!-- Press Statement 12 -->
+                <article class="press-card">
+                    <div class="press-logo-container">
+                        <div class="mockup-logo-box" style="background-color: #1976d2;">Minerals Council SA</div>
+                    </div>
+                    <div class="p-5 flex-grow flex flex-col">
+                        <span class="text-xs font-bold text-menuBlue mb-2 uppercase tracking-wider">Policy</span>
+                        <h3 class="text-lg font-bold text-navy mb-2 leading-snug">Minerals Council Welcomes New Mining Charter</h3>
+                        <p class="text-sm text-gray-600 mb-4 flex-grow">The council states that the updated charter provides regulatory certainty for investors.</p>
+                        <a href="#" class="inline-block text-center bg-white border border-gray-300 text-navy font-semibold py-2 px-4 rounded hover:bg-gray-50 transition-colors text-sm">Read Full Statement</a>
+                    </div>
+                </article>
+
+            </div>
+
+            <!-- Pagination (Visual only for now) -->
+            <div class="flex justify-center mt-10 gap-2">
+                <button class="w-10 h-10 rounded-full bg-navy text-white font-bold flex items-center justify-center shadow-sm">1</button>
+                <button class="w-10 h-10 rounded-full bg-white border border-gray-300 text-gray-600 font-bold flex items-center justify-center hover:bg-gray-50 shadow-sm">2</button>
+                <button class="w-10 h-10 rounded-full bg-white border border-gray-300 text-gray-600 font-bold flex items-center justify-center hover:bg-gray-50 shadow-sm">3</button>
+            </div>
+
+        </div>
+
+        <!-- Footer -->
+        <footer class="bg-navy text-white text-center py-6 mt-auto">
+            <p class="text-sm text-gray-300 mb-2">www.miningcsi.co.za | info@miningcsi.co.za</p>
+            <p class="text-xs text-gray-400">&copy; 2013-2026. All Rights Reserved.</p>
+        </footer>
+
+    </div>
+
+</body>
+</html>
