@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mining CSI | Local Economic Development</title>
+    
+    <!-- Google Fonts: Archivo Black for Logo, Inter for text -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- THEME COLORS --- */
+        :root {
+            --navy-blue: #0A2A5E; /* Mining */
+            --lime-green: #7CB342; /* CSI & Dividers */
+            --bright-blue: #1A6ED1; /* Menu links */
+            --bg-color: #f4f6f8;
+            --white: #ffffff;
+            --text-dark: #333333;
+            --text-light: #666666;
+        }
+
+        /* --- GLOBAL RESET --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent; /* Removes blue highlight on mobile tap */
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        /* --- APP CONTAINER (Limits width on PC so it looks like a mobile app) --- */
+        .app-container {
+            width: 100%;
+            max-width: 600px; /* Looks great on PC, full width on mobile */
+            background-color: var(--white);
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* --- HEADER & LOGO --- */
+        .header {
+            text-align: center;
+            padding: 30px 20px 20px;
+        }
+
+        .logo-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        /* Fallback CSS Logo (If logoc.png is missing) */
+        .logo-fallback {
+            font-family: 'Archivo Black', sans-serif;
+            font-size: 3rem;
+            text-transform: uppercase;
+            letter-spacing: -2px;
+            line-height: 1;
+        }
+        .logo-fallback .mining { color: var(--navy-blue); }
+        .logo-fallback .csi { 
+            color: var(--lime-green); 
+            /* Creates the green bar effect behind CSI */
+            background-color: var(--navy-blue);
+            padding: 0 5px;
+            margin-left: 2px;
+            border-radius: 3px;
+        }
+
+        /* Actual Image Logo */
+        .logo-img {
+            max-width: 250px;
+            height: auto;
+            display: block;
+        }
+
+        /* --- DIVIDERS --- */
+        .divider {
+            height: 4px;
+            background-color: var(--lime-green);
+            width: 100%;
+            border: none;
+            margin: 0;
+        }
+
+        .divider-small {
+            height: 3px;
+            background-color: var(--lime-green);
+            width: 60px;
+            margin: 10px auto 20px;
+            border-radius: 2px;
+        }
+
+        /* --- WELCOME TEXT --- */
+        .welcome-text {
+            text-align: center;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--navy-blue);
+            padding: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* --- LANDING PAGE MENU (Tappable App-Style) --- */
+        .app-menu {
+            padding: 0 20px 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            flex-grow: 1; /* Pushes footer to bottom */
+        }
+/* --- NEW LANDING IMAGE STYLES --- */
+.landing-image-container {
+    width: 100%;
+    padding: 0 20px 20px; /* Matches menu padding */
+    flex-grow: 1; /* This now takes up the empty space */
+    display: flex;
+    flex-direction: column;
+}
+
+.landing-img {
+    width: 100%;
+    height: 100%; /* Fills the available space */
+    min-height: 250px; /* Ensures it's big enough on mobile */
+    object-fit: cover; /* Prevents stretching */
+    border-radius: 12px; /* Matches your menu button */
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+          }
+        .menu-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--white);
+            color: var(--bright-blue);
+            border: 2px solid var(--bright-blue);
+            padding: 20px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            text-decoration: none;
+            border-radius: 12px;
+            transition: all 0.2s;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        /* Mobile touch feedback */
+        .menu-btn:active, .menu-btn:hover {
+            background-color: var(--bright-blue);
+            color: var(--white);
+            transform: scale(0.98);
+        }
+
+        /* --- FOOTER (Landing Page) --- */
+        .footer {
+            background-color: var(--navy-blue);
+            color: var(--white);
+            text-align: center;
+            padding: 20px 10px;
+            font-size: 0.8rem;
+            line-height: 1.6;
+        }
+        .footer span { margin: 0 5px; color: var(--lime-green); }
+        .footer a { color: var(--white); text-decoration: none; }
+
+        /* =========================================
+           MENU PAGE SPECIFIC STYLES 
+           ========================================= */
+        
+        /* Top Bar for Menu Page (Back button + Mini Logo) */
+        .menu-page-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 20px;
+            background-color: var(--white);
+            border-bottom: 3px solid var(--lime-green);
+        }
+
+        .back-btn {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            text-decoration: none;
+            color: var(--navy-blue);
+            font-weight: 700;
+            font-size: 1rem;
+            padding: 10px;
+            border-radius: 8px;
+            background-color: #eef2f5;
+        }
+        .back-btn:active { background-color: #dde4eb; }
+
+        .mini-logo {
+            max-height: 35px;
+            width: auto;
+        }
+        
+        .mini-logo-fallback {
+            font-family: 'Archivo Black', sans-serif;
+            font-size: 1.2rem;
+            color: var(--navy-blue);
+        }
+        .mini-logo-fallback span { color: var(--lime-green); }
+
+        /* Big Image */
+        .hero-image {
+            width: 100%;
+            height: auto;
+            max-height: 300px;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* Internal Menu Links */
+        .internal-menu {
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+        }
+
+        .internal-link {
+            display: block;
+            padding: 18px 20px;
+            text-decoration: none;
+            color: var(--bright-blue);
+            font-weight: 700;
+            font-size: 1.1rem;
+            border-bottom: 1px solid #e0e0e0;
+            transition: background 0.2s;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .internal-link:hover { background-color: #f8f9fa; }
+        .internal-link:last-child { border-bottom: none; }
+
+/* Slogan Section */
+.slogan-section {
+    padding: 30px 20px;
+    text-align: center;
+    background-color: var(--navy-blue); /* Changes background to Navy Blue */
+    color: var(--white); /* Ensures default text is white */
+    margin-top: auto; /* Pushes this section to the bottom if there's extra space */
+}
+
+.slogan-text {
+    font-style: italic;
+    color: var(--white); /* Changes slogan text to white */
+    font-size: 1rem;
+    margin-bottom: 20px;
+}
+
+.press-link {
+    display: inline-block;
+    color: var(--lime-green); /* Keeps the link green so it pops against the navy */
+    font-weight: 700;
+    text-decoration: underline;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+          }
+
+        /* End of Page Text */
+        .end-of-page {
+            text-align: center;
+            padding: 20px;
+            font-size: 0.8rem;
+            color: #999;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- ==========================================
+         PAGE 1: LANDING PAGE (index.html)
+         ========================================== -->
+    <div class="app-container" id="landing-page">
+        
+        <!-- Header with Logo -->
+        <header class="header">
+            <div class="logo-container">
+                <!-- Fallback HTML Logo in case logoc.png is missing -->
+                <div class="logo-fallback" id="fallbackLogo">
+                    <span class="mining">Mining</span><span class="csi">CSI</span>
+                </div>
+                
+                <!-- Actual Image Logo (loads over fallback if found) -->
+                <img src="logoc.png" alt="Mining CSI Logo" class="logo-img" 
+                     style="display: none;" 
+                     onload="document.getElementById('fallbackLogo').style.display='none'; this.style.display='block';">
+            </div>
+        </header>
+
+        <!-- The straight line (Green Divider) -->
+        <hr class="divider">
+
+        <!-- Welcome Text -->
+        <div class="welcome-text">
+            Welcome
+        </div>
+
+        <!-- App-Style Tappable Menu -->
+        <nav class="app-menu">
+            <!-- This links to the Menu Page (menu.html) -->
+            <a href="menu.html" class="menu-btn">
+                MENU
+            </a>
+        </nav>
+<!-- NEW IMAGE SECTION -->
+<div class="landing-image-container">
+    <img src="pic1.jpg" alt="Mining CSI Feature" class="landing-img" 
+         onerror="this.src='https://images.unsplash.com/photo-1578328819058-b69f3a3b0f6b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80';">
+</div>
+        <!-- Footer -->
+        <footer class="footer">
+            &copy; 2013-2027 Mining CSI <span>|</span> All Rights Reserved<br>
+            <a href="mailto:info@miningcsi.co.za">info@miningcsi.co.za</a> <span>|</span> 082 353 2590
+        </footer>
+
+    </div>
+
+
+    <!-- ==========================================
+         PAGE 2: MENU PAGE (menu.html)
+         (In a real scenario, this would be a separate file. 
+          For this prototype, we use a little JS to switch views)
+         ========================================== -->
+    <div class="app-container" id="menu-page" style="display: none;">
+        
+        <!-- Menu Page Header (Back Button + Mini Logo) -->
+        <header class="menu-page-header">
+            <!-- Back button linking back to index.html -->
+            <a href="index.html" class="back-btn" onclick="showLanding(event)">
+                &#8592; Back
+            </a>
+            
+            <!-- Small Logo Top Left -->
+            <div class="logo-container" style="margin:0;">
+                <div class="logo-fallback mini-logo-fallback" id="fallbackMiniLogo">
+                    Mining<span>CSI</span>
+                </div>
+                <img src="logoc.png" alt="Mining CSI Logo" class="mini-logo" 
+                     style="display: none;" 
+                     onload="document.getElementById('fallbackMiniLogo').style.display='none'; this.style.display='block';">
+            </div>
+        </header>
+
+        <!-- Green Divider Line -->
+        <hr class="divider">
+
+        <!-- Big Pic (pic1.webp) -->
+        <!-- Uses a placeholder image if pic1.webp doesn't exist -->
+        <img src="pic1.webp" alt="Mining Operation" class="hero-image" 
+             onerror="this.src='https://images.unsplash.com/photo-1578328819058-b69f3a3b0f6b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80';">
+
+        <!-- Internal Menu Links -->
+        <nav class="internal-menu">
+            <!-- Placeholders for when you are ready with these files -->
+            <a href="about.html" class="internal-link">About Us</a>
+            <a href="mag.html" class="internal-link">Mining CSI Magazine</a>
+            <a href="images.html" class="internal-link">Images</a>
+            <a href="contact.html" class="internal-link">Contact Us</a>
+        </nav>
+
+            <!-- Slogan and Press Section -->
+    <div class="slogan-section">
+        <p class="slogan-text">
+            Showcasing Local Economic Development by Mines in South Africa.
+        </p>
+        <br>
+        <a href="press.html" class="press-link">Ready industry press statements here</a>
+        
+        <!-- Moved the End of Page INSIDE the blue box -->
+        <div class="end-of-page">
+        </div>
+    </div>
+
+    </div>
+
+    <!-- SCRIPT TO SWITCH PAGES (For Prototype purposes only) -->
+    <script>
+        // Check if the URL has #menu in it to show the menu page
+        if(window.location.hash === '#menu') {
+            document.getElementById('landing-page').style.display = 'none';
+            document.getElementById('menu-page').style.display = 'flex';
+        }
+
+        // Function to handle back button smoothly for prototype
+        function showLanding(e) {
+            e.preventDefault();
+            document.getElementById('menu-page').style.display = 'none';
+            document.getElementById('landing-page').style.display = 'flex';
+            window.location.hash = ''; // Clear hash
+        }
+
+        // Handle the MENU button click
+        document.querySelector('.app-menu a').addEventListener('click', function(e) {
+            e.preventDefault();
+            document.getElementById('landing-page').style.display = 'none';
+            document.getElementById('menu-page').style.display = 'flex';
+            window.location.hash = 'menu';
+        });
+    </script>
+</body>
+</html>
