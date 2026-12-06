@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | Mining CSI</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Custom Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: '#0A2A5E',
+                        lime: '#7CB342',
+                        menuBlue: '#1A6ED1',
+                    },
+                    fontFamily: {
+                        logo: ['"Archivo Black"', 'sans-serif'],
+                        body: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f4f6f8; }
+        
+        /* App container */
+        .app-container {
+            max-width: 800px; /* Slightly wider than contact page for reading text */
+            margin: 0 auto;
+            background-color: #ffffff;
+            min-height: 100vh;
+            box-shadow: 0 0 20px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .thick-divider {
+            height: 6px;
+            background-color: #7CB342;
+            width: 100%;
+            border: none;
+        }
+        
+        /* Styling for the text content */
+        .content-text p {
+            margin-bottom: 1.25rem;
+            line-height: 1.7;
+            color: #4b5563;
+        }
+        .content-text strong {
+            color: #0A2A5E;
+        }
+    </style>
+</head>
+<body class="text-gray-800 antialiased">
+
+    <div class="app-container">
+        
+        <!-- Top Header with Back Button and Mini Logo -->
+        <header class="flex items-center justify-between p-4 bg-white border-b-4 border-navy sticky top-0 z-50">
+            <a href="index.html" class="flex items-center gap-2 bg-gray-100 hover:bg-gray-200 text-navy font-bold py-2 px-4 rounded-lg transition-colors text-sm">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                Back to Menu
+            </a>
+            <div class="font-logo text-2xl tracking-tighter">
+                <span class="text-navy">MINING</span><span class="text-lime">CSI</span>
+            </div>
+        </header>
+
+        <!-- Navigation Menu (Desktop/Mobile) -->
+        <nav class="bg-gray-50 border-b border-gray-200 overflow-x-auto">
+            <div class="flex px-4 whitespace-nowrap text-sm font-semibold text-gray-600">
+                <a href="index.html" class="py-3 px-4 hover:text-menuBlue">Home</a>
+                <a href="index.html" class="py-3 px-4 text-menuBlue border-b-2 border-menuBlue">About</a>
+                <a href="contact.html" class="py-3 px-4 hover:text-menuBlue">Magazine Advertising</a>
+                <a href="archives.html" class="py-3 px-4 hover:text-menuBlue">Archives</a>
+                <a href="contact.html" class="py-3 px-4 hover:text-menuBlue">Contact Us</a>
+            </div>
+        </nav>
+
+        <!-- Main Title Area -->
+        <div class="bg-navy text-center py-10 px-4">
+            <h1 class="text-3xl font-logo text-white mb-2">ABOUT US</h1>
+            <p class="text-gray-300 text-sm">Showcasing the positive impact of the mining sector</p>
+            
+            <!-- Read Magazine Call to Action Button -->
+            <div class="mt-6">
+                <a href="mag.html" class="inline-block bg-lime hover:bg-green-600 text-white font-bold py-3 px-8 rounded-full shadow-lg transition-transform hover:scale-105">
+                    Read Our Magazine
+                </a>
+            </div>
+        </div>
+
+        <!-- Green Divider -->
+        <hr class="thick-divider">
+
+        <!-- Content Section -->
+        <div class="p-6 md:p-10 flex-grow content-text">
+            
+            <!-- Introduction / Magazine Pack -->
+            <div class="mb-10">
+                <h2 class="text-2xl font-bold text-navy mb-4 flex items-center gap-2">
+                    <span class="w-2 h-6 bg-lime inline-block"></span> Magazine Pack & Information Sheet
+                </h2>
+                <p>
+                    Mining CSI is published on a quarterly basis by Sagis Data CSI Projects. We are dedicated to showcasing the positive impact of the mining sector on South African communities.
+                </p>
+                <p>
+                    Mining CSI is a quarterly publication which is a communication platform for mining companies to showcase the success stories and the good work they do within their communities. Mining companies contribute millions of rand every year to these communities as part of their Social & Labour Plans (SLP’s) commitments, including Local Economic Development (LED’s) bursaries, health, housing and schools. However, many South Africans are not aware of these enormous contributions. Mining CSI is also a proud partner of Annual Mining Indaba and is also available on this web site.
+                </p>
+            </div>
+
+            <!-- Magazine Profile -->
+            <div class="mb-10 bg-blue-50 p-6 rounded-lg border-l-4 border-menuBlue">
+                <h2 class="text-2xl font-bold text-navy mb-4">Mining CSI Magazine Profile</h2>
+                <p>
+                    The Department of Minerals and Resources (DMR) has raised concerns around Local Economic Development (LED) programmes of mining companies, and just how much - or how little, in their eyes - these corporates are devoting to economically and socially empowering South African communities where mining operations take place. 
+                </p>
+                <p class="mb-0">
+                    While some of these concerns may be justified, this is largely a misconception, primarily because of a lack of exposure regarding the initiatives in which these mining companies are involved, and just how much of a financial injection they are actually making.
+                </p>
+            </div>
+
+            <!-- Distribution Channel -->
+            <div class="mb-8">
+                <h2 class="text-2xl font-bold text-navy mb-4 flex items-center gap-2">
+                    <span class="w-2 h-6 bg-lime inline-block"></span> Distribution Channel
+                </h2>
+                <p>
+                    Mining CSI magazine is distributed at Mining Indaba annually, Joburg Indaba and Junior Indaba, Mining Companies, DMR Offices, Local Municipalities, Mining Future Forums and mining communities. A minimum of 100 copies are also given to clients to distribute to their stakeholders and communities.
+                </p>
+                
+                <!-- Rates Note -->
+                <div class="mt-6 bg-gray-100 p-4 rounded-md border border-gray-300">
+                    <p class="font-bold text-navy mb-2">Please note:</p>
+                    <ul class="list-disc pl-5 space-y-1 text-sm text-gray-700">
+                        <li>All rates are for full colour insertions</li>
+                        <li>Rates exclude 14% VAT</li>
+                        <li>Rates exclude 16.5% agency commission</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Bottom Call to Action -->
+            <div class="text-center mt-12 pt-8 border-t border-gray-200">
+                <a href="mag.html" class="inline-flex items-center gap-2 bg-navy hover:bg-gray-900 text-white font-bold py-4 px-10 rounded-full shadow-lg transition-transform hover:scale-105 text-lg">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+                    Read Our Magazine
+                </a>
+            </div>
+
+        </div>
+
+        <!-- Footer -->
+        <footer class="bg-navy text-white text-center py-6 mt-auto">
+            <p class="text-sm text-gray-300 mb-2">www.miningcsi.co.za | info@miningcsi.co.za</p>
+            <p class="text-xs text-gray-400">&copy; 2013-2026. All Rights Reserved.</p>
+        </footer>
+
+    </div>
+
+</body>
+</html>
